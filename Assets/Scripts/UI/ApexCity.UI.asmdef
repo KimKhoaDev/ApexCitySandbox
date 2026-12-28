@@ -1,0 +1,20 @@
+{
+  "name": "ApexCity.UI",
+  "rootNamespace": "ApexCity.UI",
+  "references": [
+    "ApexCity.Core",
+    "ApexCity.Vehicles",
+    "ApexCity.Heroes",
+    "ApexCity.World",
+    "Unity.InputSystem"
+  ],
+  "includePlatforms": [],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "overrideReferences": false,
+  "precompiledReferences": [],
+  "autoReferenced": true,
+  "defineConstraints": [],
+  "versionDefines": [],
+  "noEngineReferences": false
+}

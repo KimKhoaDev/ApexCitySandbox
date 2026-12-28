@@ -1,0 +1,363 @@
+.hud-root {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    padding: 18px;
+    justify-content: space-between;
+    color: #ECF4FF;
+    -unity-font-style: bold;
+}
+
+.hidden {
+    display: none;
+}
+
+/* Liquid-Glass Translucent Panels (Auto-switches to flat dark alpha on Potato) */
+.glass-panel {
+    background-color: rgba(14, 21, 34, 0.72);
+    border-top-width: 1px;
+    border-bottom-width: 1px;
+    border-left-width: 1px;
+    border-right-width: 1px;
+    border-color: rgba(140, 205, 255, 0.32);
+    border-radius: 14px;
+    padding: 10px 14px;
+}
+
+.potato-mode .glass-panel {
+    background-color: rgba(12, 16, 24, 0.86);
+    border-color: rgba(160, 185, 215, 0.18);
+}
+
+.top-bar {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: flex-start;
+}
+
+.profiler-panel {
+    min-width: 210px;
+}
+
+.stat-accent {
+    font-size: 18px;
+    color: #56E0FF;
+}
+
+.stat-sub {
+    font-size: 11px;
+    color: #B4C8DF;
+    margin-top: 2px;
+}
+
+.stat-badge {
+    font-size: 10px;
+    color: #09131F;
+    background-color: #56E0FF;
+    border-radius: 6px;
+    padding: 2px 6px;
+    margin-top: 4px;
+    align-self: flex-start;
+}
+
+.wanted-panel {
+    align-items: flex-end;
+}
+
+.section-label {
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: #9BB3CC;
+}
+
+.stars-row {
+    flex-direction: row;
+    margin-top: 2px;
+}
+
+.wanted-star {
+    font-size: 20px;
+    color: rgba(255, 255, 255, 0.18);
+    margin-left: 4px;
+}
+
+.wanted-star-active {
+    color: #FF4D4F;
+}
+
+/* Iron Man Visor */
+.ironman-visor {
+    position: absolute;
+    left: 60px;
+    right: 60px;
+    top: 32%;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.visor-bracket-left, .visor-bracket-right {
+    border-left-width: 2px;
+    border-color: rgba(86, 224, 255, 0.75);
+    padding: 8px 12px;
+    background-color: rgba(10, 26, 44, 0.35);
+    border-radius: 8px;
+}
+
+.visor-readout {
+    font-size: 14px;
+    color: #B8ECFF;
+}
+
+.visor-readout-accent {
+    font-size: 18px;
+    color: #FFD166;
+}
+
+.visor-reticle {
+    width: 92px;
+    height: 92px;
+    border-width: 2px;
+    border-color: rgba(86, 224, 255, 0.65);
+    border-radius: 46px;
+    align-items: center;
+    justify-content: flex-end;
+    padding-bottom: 6px;
+}
+
+.visor-lock {
+    font-size: 11px;
+    color: #FF6B6B;
+}
+
+/* Spider-Man HUD */
+.spiderman-hud {
+    position: absolute;
+    right: 24px;
+    top: 38%;
+    align-items: flex-end;
+}
+
+.spidey-sense {
+    background-color: rgba(255, 59, 48, 0.85);
+    border-radius: 10px;
+    padding: 6px 14px;
+    margin-bottom: 8px;
+}
+
+.spidey-sense-text {
+    font-size: 15px;
+    color: #FFFFFF;
+}
+
+/* Bottom Bar: Minimap & Driving */
+.bottom-bar {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: flex-end;
+}
+
+.minimap-panel {
+    width: 196px;
+}
+
+.minimap-canvas {
+    width: 168px;
+    height: 112px;
+    background-color: rgba(18, 28, 42, 0.92);
+    border-radius: 10px;
+    border-width: 1px;
+    border-color: rgba(86, 224, 255, 0.35);
+    overflow: hidden;
+    align-items: center;
+    justify-content: center;
+}
+
+.minimap-player-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 5px;
+    background-color: #56E0FF;
+}
+
+.minimap-gps-line {
+    position: absolute;
+    width: 3px;
+    height: 44px;
+    top: 12px;
+    background-color: #FFD166;
+    border-radius: 2px;
+}
+
+.minimap-footer {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 6px;
+}
+
+/* Driving Cluster */
+.driving-hud {
+    min-width: 240px;
+}
+
+.speed-row {
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+}
+
+.speed-digits {
+    font-size: 40px;
+    color: #FFFFFF;
+}
+
+.speed-unit {
+    font-size: 12px;
+    color: #8BA5C2;
+    margin-bottom: 6px;
+    margin-left: 4px;
+}
+
+.gear-badge {
+    font-size: 20px;
+    color: #09131F;
+    background-color: #FFD166;
+    border-radius: 8px;
+    padding: 2px 10px;
+    margin-bottom: 4px;
+}
+
+.bar-track {
+    height: 7px;
+    background-color: rgba(255, 255, 255, 0.14);
+    border-radius: 4px;
+    margin-top: 6px;
+    overflow: hidden;
+}
+
+.bar-fill {
+    height: 100%;
+    width: 50%;
+}
+
+.rpm-fill {
+    background-color: #56E0FF;
+}
+
+.nitro-fill {
+    background-color: #FF9F1C;
+}
+
+.car-flags-row {
+    flex-direction: row;
+    justify-content: space-between;
+    margin-top: 6px;
+}
+
+.flag-pill {
+    font-size: 10px;
+    padding: 2px 6px;
+    border-radius: 4px;
+    background-color: rgba(255, 255, 255, 0.12);
+    color: #9BB3CC;
+}
+
+.flag-pill-on {
+    background-color: #2EC4B6;
+    color: #08121C;
+}
+
+/* Radial Wheel */
+.radial-wheel {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    align-items: center;
+    justify-content: center;
+    background-color: rgba(5, 10, 18, 0.45);
+}
+
+.radial-core {
+    width: 420px;
+    align-items: center;
+    padding: 18px;
+}
+
+.radial-title {
+    font-size: 15px;
+    letter-spacing: 3px;
+    color: #56E0FF;
+    margin-bottom: 12px;
+}
+
+.radial-grid {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.radial-btn {
+    width: 116px;
+    height: 46px;
+    margin: 5px;
+    border-radius: 10px;
+    background-color: rgba(34, 52, 78, 0.85);
+    border-width: 1px;
+    border-color: rgba(140, 205, 255, 0.45);
+    color: #FFFFFF;
+    font-size: 12px;
+}
+
+.radial-btn:hover {
+    background-color: rgba(86, 224, 255, 0.35);
+}
+
+.radial-btn-iron {
+    border-color: #FFD166;
+}
+
+.radial-btn-spidey {
+    border-color: #FF4D4F;
+}
+
+/* Android Touch Controls */
+.touch-controls {
+    position: absolute;
+    left: 24px;
+    right: 24px;
+    bottom: 165px;
+    flex-direction: row;
+    justify-content: space-between;
+}
+
+.touch-left, .touch-right {
+    flex-direction: row;
+    align-items: center;
+}
+
+.touch-btn {
+    width: 68px;
+    height: 68px;
+    border-radius: 34px;
+    margin: 4px;
+    background-color: rgba(20, 32, 48, 0.65);
+    border-width: 1px;
+    border-color: rgba(140, 205, 255, 0.45);
+    color: #FFFFFF;
+    font-size: 11px;
+}
+
+.touch-btn-accent {
+    background-color: rgba(86, 224, 255, 0.32);
+}
+
+.touch-btn-sm {
+    width: 56px;
+    height: 42px;
+    border-radius: 12px;
+}

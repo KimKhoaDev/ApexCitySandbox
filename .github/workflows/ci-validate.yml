@@ -1,0 +1,27 @@
+name: Validate Apex City Sandbox
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  static-validation:
+    name: Validate C#, Shaders, UXML, Asmdefs & Asset Pipeline
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Run static project validator (zero TODOs, Unity 6 API, JSON/XML/brace checks)
+        run: python3 Tools/validate_project.py
+
+      - name: Verify CC0 asset optimizer dry-run (Potato 60FPS <900MB budget)
+        run: python3 Tools/fetch_and_optimize_assets.py --dry-run --preset potato

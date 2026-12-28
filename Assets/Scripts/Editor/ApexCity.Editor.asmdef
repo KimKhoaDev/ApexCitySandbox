@@ -1,0 +1,24 @@
+{
+  "name": "ApexCity.Editor",
+  "rootNamespace": "ApexCity.Editor",
+  "references": [
+    "ApexCity.Core",
+    "ApexCity.Vehicles",
+    "ApexCity.Heroes",
+    "ApexCity.World",
+    "ApexCity.UI",
+    "Unity.RenderPipelines.Universal.Runtime",
+    "Unity.RenderPipelines.Universal.Editor"
+  ],
+  "includePlatforms": [
+    "Editor"
+  ],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "overrideReferences": false,
+  "precompiledReferences": [],
+  "autoReferenced": true,
+  "defineConstraints": [],
+  "versionDefines": [],
+  "noEngineReferences": false
+}

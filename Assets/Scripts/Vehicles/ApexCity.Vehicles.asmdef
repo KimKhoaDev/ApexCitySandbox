@@ -1,0 +1,19 @@
+{
+  "name": "ApexCity.Vehicles",
+  "rootNamespace": "ApexCity.Vehicles",
+  "references": [
+    "ApexCity.Core",
+    "Unity.Burst",
+    "Unity.Collections",
+    "Unity.Mathematics"
+  ],
+  "includePlatforms": [],
+  "excludePlatforms": [],
+  "allowUnsafeCode": true,
+  "overrideReferences": false,
+  "precompiledReferences": [],
+  "autoReferenced": true,
+  "defineConstraints": [],
+  "versionDefines": [],
+  "noEngineReferences": false
+}

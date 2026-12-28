@@ -1,0 +1,118 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" editor-extension-mode="False">
+    <Style src="ApexHUD.uss" />
+    <ui:VisualElement name="hud-root" class="hud-root">
+
+        <!-- TOP BAR: Wanted Stars (Right) & Live Profiler (Left) -->
+        <ui:VisualElement name="top-bar" class="top-bar">
+            <ui:VisualElement name="profiler-panel" class="glass-panel profiler-panel">
+                <ui:Label name="fps-label" text="60 FPS" class="stat-accent" />
+                <ui:Label name="frametime-label" text="16.4 ms" class="stat-sub" />
+                <ui:Label name="ram-label" text="420 MB / 900 MB" class="stat-sub" />
+                <ui:Label name="preset-label" text="POTATO 60FPS · DRS 0.85x" class="stat-badge" />
+            </ui:VisualElement>
+
+            <ui:VisualElement name="wanted-panel" class="glass-panel wanted-panel">
+                <ui:Label name="wanted-title" text="WANTED" class="section-label" />
+                <ui:VisualElement name="wanted-stars-row" class="stars-row">
+                    <ui:Label name="star-1" text="★" class="wanted-star" />
+                    <ui:Label name="star-2" text="★" class="wanted-star" />
+                    <ui:Label name="star-3" text="★" class="wanted-star" />
+                    <ui:Label name="star-4" text="★" class="wanted-star" />
+                    <ui:Label name="star-5" text="★" class="wanted-star" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+        </ui:VisualElement>
+
+        <!-- IRON MAN TACTICAL VISOR OVERLAY -->
+        <ui:VisualElement name="ironman-visor" class="ironman-visor hidden">
+            <ui:VisualElement class="visor-bracket-left">
+                <ui:Label name="im-alt-label" text="ALT 000m" class="visor-readout" />
+                <ui:Label name="im-mach-label" text="MACH 0.00" class="visor-readout-accent" />
+            </ui:VisualElement>
+            <ui:VisualElement class="visor-reticle">
+                <ui:Label name="im-lock-label" text="LOCKS: 0" class="visor-lock" />
+            </ui:VisualElement>
+            <ui:VisualElement class="visor-bracket-right">
+                <ui:Label name="im-heat-label" text="HEAT 0%" class="visor-readout" />
+                <ui:Label name="im-power-label" text="ARC 100%" class="visor-readout-accent" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+
+        <!-- SPIDER-MAN SWING & SPIDEY-SENSE OVERLAY -->
+        <ui:VisualElement name="spiderman-hud" class="spiderman-hud hidden">
+            <ui:VisualElement name="spidey-sense-flash" class="spidey-sense hidden">
+                <ui:Label text="⚡ DANGER" class="spidey-sense-text" />
+            </ui:VisualElement>
+            <ui:VisualElement class="glass-panel spidey-stats">
+                <ui:Label name="sm-speed-label" text="0 m/s" class="stat-accent" />
+                <ui:Label name="sm-combo-label" text="COMBO x0 · 0 PTS" class="stat-sub" />
+                <ui:Label name="sm-zip-label" text="ZIP READY [RMB]" class="stat-badge" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+
+        <!-- BOTTOM BAR: Tilted 3D Minimap (Left) & Driving Telemetry (Right) -->
+        <ui:VisualElement name="bottom-bar" class="bottom-bar">
+            <ui:VisualElement name="minimap-container" class="glass-panel minimap-panel">
+                <ui:VisualElement name="minimap-canvas" class="minimap-canvas">
+                    <ui:VisualElement name="minimap-player-dot" class="minimap-player-dot" />
+                    <ui:VisualElement name="minimap-gps-line" class="minimap-gps-line" />
+                </ui:VisualElement>
+                <ui:VisualElement class="minimap-footer">
+                    <ui:Label name="hero-mode-label" text="CIVILIAN" class="stat-badge" />
+                    <ui:Label name="weather-time-label" text="17:30 · SUNSET" class="stat-sub" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+
+            <!-- DRIVING TELEMETRY CLUSTER -->
+            <ui:VisualElement name="driving-hud" class="glass-panel driving-hud hidden">
+                <ui:VisualElement class="speed-row">
+                    <ui:Label name="car-speed-label" text="0" class="speed-digits" />
+                    <ui:Label text="KM/H" class="speed-unit" />
+                    <ui:Label name="car-gear-label" text="N" class="gear-badge" />
+                </ui:VisualElement>
+                <ui:VisualElement class="bar-track">
+                    <ui:VisualElement name="car-rpm-fill" class="bar-fill rpm-fill" />
+                </ui:VisualElement>
+                <ui:VisualElement class="bar-track nitro-track">
+                    <ui:VisualElement name="car-nitro-fill" class="bar-fill nitro-fill" />
+                </ui:VisualElement>
+                <ui:VisualElement class="car-flags-row">
+                    <ui:Label name="car-abs-label" text="ABS" class="flag-pill" />
+                    <ui:Label name="car-tcs-label" text="TCS" class="flag-pill" />
+                    <ui:Label name="car-drift-label" text="DRIFT 0°" class="stat-sub" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+        </ui:VisualElement>
+
+        <!-- SLOW-MO RADIAL WHEEL (HOLD TAB / D-PAD DOWN) -->
+        <ui:VisualElement name="radial-wheel" class="radial-wheel hidden">
+            <ui:VisualElement class="glass-panel radial-core">
+                <ui:Label text="APEX RADIAL" class="radial-title" />
+                <ui:VisualElement class="radial-grid">
+                    <ui:Button name="btn-hero-civilian" text="CIVILIAN" class="radial-btn" />
+                    <ui:Button name="btn-hero-ironman" text="IRON MAN" class="radial-btn radial-btn-iron" />
+                    <ui:Button name="btn-hero-spiderman" text="SPIDER-MAN" class="radial-btn radial-btn-spidey" />
+                    <ui:Button name="btn-spawn-car" text="SPAWN CAR" class="radial-btn" />
+                    <ui:Button name="btn-cycle-weather" text="WEATHER" class="radial-btn" />
+                    <ui:Button name="btn-cycle-preset" text="GRAPHICS" class="radial-btn" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+        </ui:VisualElement>
+
+        <!-- ANDROID CONTEXT-SWITCHING TOUCH CONTROLS -->
+        <ui:VisualElement name="touch-controls" class="touch-controls hidden">
+            <ui:VisualElement class="touch-left">
+                <ui:Button name="touch-left-btn" text="◀" class="touch-btn" />
+                <ui:Button name="touch-right-btn" text="▶" class="touch-btn" />
+                <ui:Button name="touch-gyro-btn" text="GYRO" class="touch-btn touch-btn-sm" />
+            </ui:VisualElement>
+            <ui:VisualElement class="touch-right">
+                <ui:Button name="touch-action-a" text="JUMP / FLY" class="touch-btn touch-btn-accent" />
+                <ui:Button name="touch-action-b" text="BOOST / WEB" class="touch-btn" />
+                <ui:Button name="touch-interact" text="CAR / USE" class="touch-btn touch-btn-sm" />
+                <ui:Button name="touch-radial" text="WHEEL" class="touch-btn touch-btn-sm" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+
+    </ui:VisualElement>
+</ui:UXML>

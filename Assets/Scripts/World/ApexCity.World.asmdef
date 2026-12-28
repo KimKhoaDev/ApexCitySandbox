@@ -1,0 +1,20 @@
+{
+  "name": "ApexCity.World",
+  "rootNamespace": "ApexCity.World",
+  "references": [
+    "ApexCity.Core",
+    "ApexCity.Vehicles",
+    "Unity.Burst",
+    "Unity.Collections",
+    "Unity.Mathematics"
+  ],
+  "includePlatforms": [],
+  "excludePlatforms": [],
+  "allowUnsafeCode": true,
+  "overrideReferences": false,
+  "precompiledReferences": [],
+  "autoReferenced": true,
+  "defineConstraints": [],
+  "versionDefines": [],
+  "noEngineReferences": false
+}

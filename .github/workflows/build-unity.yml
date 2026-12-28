@@ -1,0 +1,82 @@
+name: Build Unity 6.3 LTS (Android, Windows x64, macOS Intel x64)
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  check-secrets:
+    name: Check Unity License Secrets
+    runs-on: ubuntu-latest
+    outputs:
+      has_license: ${{ steps.check.outputs.has_license }}
+    steps:
+      - id: check
+        env:
+          HAS_LIC: ${{ secrets.UNITY_LICENSE != '' }}
+          HAS_SERIAL: ${{ secrets.UNITY_SERIAL != '' }}
+        run: |
+          if [ "$HAS_LIC" = "true" ] || [ "$HAS_SERIAL" = "true" ]; then
+            echo "has_license=true" >> "$GITHUB_OUTPUT"
+            echo "Unity license secret detected — proceeding with full cross-platform builds."
+          else
+            echo "has_license=false" >> "$GITHUB_OUTPUT"
+            echo "::notice::Add UNITY_LICENSE (or UNITY_SERIAL + UNITY_EMAIL + UNITY_PASSWORD) in repo Secrets to enable automated Unity 6.3 LTS binary builds."
+          fi
+
+  build-unity:
+    name: Build ${{ matrix.name }}
+    needs: check-secrets
+    if: needs.check-secrets.outputs.has_license == 'true'
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: Android (ARM64 + ARMv7 ASTC)
+            os: ubuntu-latest
+            targetPlatform: Android
+            buildName: ApexCitySandbox-Android
+          - name: Windows x86_64 (IL2CPP DX11/DX12)
+            os: ubuntu-latest
+            targetPlatform: StandaloneWindows64
+            buildName: ApexCitySandbox-Win64
+          - name: macOS Intel x86_64 (Metal)
+            os: macos-15-intel
+            targetPlatform: StandaloneOSX
+            buildName: ApexCitySandbox-macOS-Intel64
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          lfs: true
+
+      - name: Cache Unity Library
+        uses: actions/cache@v4
+        with:
+          path: Library
+          key: Library-${{ matrix.targetPlatform }}-${{ hashFiles('Assets/**', 'Packages/**', 'ProjectSettings/**') }}
+          restore-keys: |
+            Library-${{ matrix.targetPlatform }}-
+
+      - name: Build Unity 6.3 LTS Player
+        uses: game-ci/unity-builder@v4
+        env:
+          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
+          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+          UNITY_SERIAL: ${{ secrets.UNITY_SERIAL }}
+        with:
+          unityVersion: 6000.3.0f1
+          targetPlatform: ${{ matrix.targetPlatform }}
+          buildName: ${{ matrix.buildName }}
+          buildMethod: ApexCity.Editor.BuildPipelineCLI.BuildFromGameCI
+
+      - name: Upload Build Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.buildName }}
+          path: build/${{ matrix.targetPlatform }}
+          retention-days: 14
